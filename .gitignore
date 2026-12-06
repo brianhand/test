@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# 即時模式日誌（現場紀錄），不上傳
+logs/live_*
+# 模型檔請依 README 下載
+models/

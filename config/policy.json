@@ -1,0 +1,52 @@
+{
+  "policy_version": "sim-0.1-unapproved",
+  "_note": "所有門檻都是『模擬教學初值』，未經企業／工程／操作人員核准。實機門檻必須實測後由負責人核准並更新 policy_version。",
+
+  "thresholds": {
+    "confidence_min": 0.9,
+    "stable_ms": 500,
+    "stop_stable_ms": 200,
+    "cooldown_ms": 1000,
+    "max_gap_ms": 150,
+    "event_max_age_ms": 300,
+    "telemetry_max_age_ms": 500,
+    "camera_timeout_ms": 1000,
+    "person_absent_timeout_ms": 1000,
+    "ack_timeout_ms": 500,
+    "battery_min_pct": 30
+  },
+
+  "classifier": {
+    "visibility_min": 0.5,
+    "raise_ratio": 0.6,
+    "min_shoulder_width": 0.04
+  },
+
+  "gesture_map": {
+    "raise_left": "RESPONSE_A",
+    "raise_right": "RESPONSE_B"
+  },
+
+  "actions": {
+    "RESPONSE_A": { "label": "關主：挑戰開始！", "label_en": "CHALLENGE START", "mock_symbol": "A" },
+    "RESPONSE_B": { "label": "關主：下一題！", "label_en": "NEXT ROUND", "mock_symbol": "B" },
+    "REQUEST_SAFE_STOP": { "label": "已請求安全停止（實際動作待平台核准）", "label_en": "SAFE STOP REQUESTED", "mock_symbol": "!" }
+  },
+
+  "mock": {
+    "ack_latency_ms": 50,
+    "response_display_ms": 900
+  },
+
+  "hardware": {
+    "_note": "以下全部待企業／工程人員填寫。任何一項為 null 或空，HardwareDroneAdapter 就拒絕啟用。不得從文字轉成任意 SDK 指令。",
+    "enabled": false,
+    "platform_model": null,
+    "sdk_name_and_version": null,
+    "approved_failsafe_policy": null,
+    "safety_officer": null,
+    "approved_venue": null,
+    "action_whitelist": {},
+    "rate_and_range_limits": null
+  }
+}
